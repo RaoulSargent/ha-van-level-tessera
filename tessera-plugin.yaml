@@ -1,0 +1,29 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app".
+# Every field is explained in docs/MANIFEST.md. Start a plugin of your own with: python3 tools/new_plugin.py <id>
+id: van_level
+version: 0.1.0
+api: "0.8"
+icon: van-passenger
+maintainer: RaoulSargent
+license: MIT
+# beta while it finds its feet, stable once people use it every day, example when it is there to learn from.
+stage: beta
+# What it is about, one or two of: time, weather, calendar, home, energy, travel, money, sports, news, media, photos,
+# fun, voice, tech (docs/MANIFEST.md, "What it is about"). None fits? Ask for a new topic in an issue of the plugins
+# repository.
+topics: [travel]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 4
+
+tiles:
+  - id: van_level
+    name: tile_name
+    icon: van-passenger
+    sizes: { min: 1x1, max: 4x8 }
+    memory: 400
+    example: tile_example
+    options:
+      - { id: title, kind: text, label: title, hint: title_hint }

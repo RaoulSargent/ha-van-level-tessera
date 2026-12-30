@@ -1,0 +1,14 @@
+{
+  "_meta": { "name": "Nederlands" },
+  "screen": {
+    "unavailable": "Niet beschikbaar"
+  },
+  "app": {
+    "name": "Bus waterpas",
+    "summary": "Niet-werkend prototype voor het waterpas zetten van een bus.",
+    "tile_name": "Bus waterpas",
+    "tile_example": "Niet beschikbaar",
+    "title": "Titel",
+    "title_hint": "Optionele weergavetitel voor deze tegel."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_meta": { "name": "English" },
+  "screen": {
+    "unavailable": "Unavailable"
+  },
+  "app": {
+    "name": "Van levelling",
+    "summary": "Non-operational van levelling prototype.",
+    "tile_name": "Van levelling",
+    "tile_example": "Unavailable",
+    "title": "Title",
+    "title_hint": "Optional display title for this tile."
+  }
+}
