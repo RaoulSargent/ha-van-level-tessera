@@ -3,7 +3,7 @@
 # Every field is explained in docs/MANIFEST.md. Start a plugin of your own with: python3 tools/new_plugin.py <id>
 id: van_level
 version: 0.1.0
-api: "0.8"
+api: "0.27"
 icon: van-passenger
 maintainer: RaoulSargent
 license: MIT
@@ -27,3 +27,28 @@ tiles:
     example: tile_example
     options:
       - { id: title, kind: text, label: title, hint: title_hint }
+      - { id: pitch_entity, kind: entity, domains: [sensor], label: pitch_entity, default: sensor.van_pitch }
+      - { id: roll_entity, kind: entity, domains: [sensor], label: roll_entity, default: sensor.van_roll }
+      - { id: level_status_entity, kind: entity, domains: [sensor], label: level_status_entity, default: sensor.van_level_status }
+      - { id: van_state_entity, kind: entity, domains: [sensor], label: van_state_entity, default: sensor.van_state }
+      - { id: pitch_tolerance_entity, kind: entity, domains: [number], label: pitch_tolerance_entity, default: number.ha_van_level_and_motion_pitch_level_tolerance }
+      - { id: roll_tolerance_entity, kind: entity, domains: [number], label: roll_tolerance_entity, default: number.ha_van_level_and_motion_roll_level_tolerance }
+      - { id: wheelbase_entity, kind: entity, domains: [number], label: wheelbase_entity, default: number.ha_van_level_and_motion_van_wheelbase }
+      - { id: front_track_entity, kind: entity, domains: [number], label: front_track_entity, default: number.ha_van_level_and_motion_van_front_track }
+      - { id: rear_track_entity, kind: entity, domains: [number], label: rear_track_entity, default: number.ha_van_level_and_motion_van_rear_track }
+      - { id: accel_x_entity, kind: entity, domains: [sensor], label: accel_x_entity, default: sensor.ha_van_level_and_motion_van_acceleration_x }
+      - { id: accel_y_entity, kind: entity, domains: [sensor], label: accel_y_entity, default: sensor.ha_van_level_and_motion_van_acceleration_y }
+      - { id: accel_z_entity, kind: entity, domains: [sensor], label: accel_z_entity, default: sensor.ha_van_level_and_motion_van_acceleration_z }
+      - { id: parked_state, kind: text, label: parked_state, default: parked }
+      - { id: wheelbase_m, kind: number, label: wheelbase_m, min: 0.01, max: 100, step: 0.01, unit: m, optional: true }
+      - { id: front_track_m, kind: number, label: front_track_m, min: 0.01, max: 100, step: 0.01, unit: m, optional: true }
+      - { id: rear_track_m, kind: number, label: rear_track_m, min: 0.01, max: 100, step: 0.01, unit: m, optional: true }
+      - { id: invert_pitch, kind: toggle, label: invert_pitch, default: false }
+      - { id: invert_roll, kind: toggle, label: invert_roll, default: false }
+      - id: forward_axis
+        kind: choice
+        label: forward_axis
+        default: x
+        choices:
+          - { value: x, label: axis_x }
+          - { value: y, label: axis_y }

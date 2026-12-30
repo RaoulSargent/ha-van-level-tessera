@@ -9,6 +9,27 @@
     "tile_name": "Van levelling",
     "tile_example": "Unavailable",
     "title": "Title",
-    "title_hint": "Optional display title for this tile."
+    "title_hint": "Optional display title for this tile.",
+    "pitch_entity": "Pitch sensor",
+    "roll_entity": "Roll sensor",
+    "level_status_entity": "Level status sensor",
+    "van_state_entity": "Van movement sensor",
+    "pitch_tolerance_entity": "Pitch tolerance",
+    "roll_tolerance_entity": "Roll tolerance",
+    "wheelbase_entity": "Wheelbase",
+    "front_track_entity": "Front track",
+    "rear_track_entity": "Rear track",
+    "accel_x_entity": "X acceleration sensor",
+    "accel_y_entity": "Y acceleration sensor",
+    "accel_z_entity": "Z acceleration sensor",
+    "parked_state": "Parked state",
+    "wheelbase_m": "Fallback wheelbase (m)",
+    "front_track_m": "Fallback front track (m)",
+    "rear_track_m": "Fallback rear track (m)",
+    "invert_pitch": "Flip pitch",
+    "invert_roll": "Flip roll",
+    "forward_axis": "Forward sensor axis",
+    "axis_x": "X axis",
+    "axis_y": "Y axis"
   }
 }

@@ -9,6 +9,27 @@
     "tile_name": "Bus waterpas",
     "tile_example": "Niet beschikbaar",
     "title": "Titel",
-    "title_hint": "Optionele weergavetitel voor deze tegel."
+    "title_hint": "Optionele weergavetitel voor deze tegel.",
+    "pitch_entity": "Helling voor/achter",
+    "roll_entity": "Helling links/rechts",
+    "level_status_entity": "Waterpasstatus",
+    "van_state_entity": "Voertuigstatus",
+    "pitch_tolerance_entity": "Tolerantie voor/achter",
+    "roll_tolerance_entity": "Tolerantie links/rechts",
+    "wheelbase_entity": "Wielbasis",
+    "front_track_entity": "Spoorbreedte voor",
+    "rear_track_entity": "Spoorbreedte achter",
+    "accel_x_entity": "Versnelling X-as",
+    "accel_y_entity": "Versnelling Y-as",
+    "accel_z_entity": "Versnelling Z-as",
+    "parked_state": "Geparkeerde status",
+    "wheelbase_m": "Alternatieve wielbasis (m)",
+    "front_track_m": "Alternatieve spoorbreedte voor (m)",
+    "rear_track_m": "Alternatieve spoorbreedte achter (m)",
+    "invert_pitch": "Helling voor/achter omkeren",
+    "invert_roll": "Helling links/rechts omkeren",
+    "forward_axis": "Sensoras naar voren",
+    "axis_x": "X-as",
+    "axis_y": "Y-as"
   }
 }
