@@ -19,7 +19,7 @@ Not available yet. Screen registration and firmware deployment require compatibi
 
 The additive snapshot contains angles, status and the start time of the oldest contributing read. It does not contain a verified sensor measurement timestamp. Entity delivery and freshness remain to be verified before live use.
 
-The display is labelled `POC / NOT FOR GUIDANCE`. Existing application entities, MQTT contracts and Lovelace card defaults remain unchanged.
+The display is a visual prototype and must not be used for levelling guidance. Existing application entities, MQTT contracts and Lovelace card defaults remain unchanged.
 
 ## Open questions
 

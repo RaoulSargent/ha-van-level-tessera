@@ -1,5 +1,6 @@
 #include "van_level.h"
 #include "level_logic.h"
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -41,6 +42,12 @@ class VanLevelTile : public tessera::Tile {
       label = ui::label(c.parent, Font::BODY, theme::INK);
       lv_obj_set_width(label, width_);
     }
+    vehicle_ = lv_obj_create(c.parent);
+    lv_obj_remove_style_all(vehicle_);
+    lv_obj_remove_flag(vehicle_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_remove_flag(vehicle_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(vehicle_, draw_vehicle, LV_EVENT_DRAW_MAIN, this);
+    lv_obj_add_flag(vehicle_, LV_OBJ_FLAG_HIDDEN);
   }
 
   void on_state(JsonObjectConst data) override {
@@ -76,7 +83,7 @@ class VanLevelTile : public tessera::Tile {
                                 std::isfinite(entity_front_) ? entity_front_ : front_,
                                 std::isfinite(entity_rear_) ? entity_rear_ : rear_, values);
     char text[9][64]{};
-    snprintf(text[0], sizeof(text[0]), "POC / NOT FOR GUIDANCE");
+    snprintf(text[0], sizeof(text[0]), "Van levelling");
     const char *approx = (level_ == "Level" || level_ == "Not level") ? "" : "~";
     if (current && angle_valid(pitch)) snprintf(text[1], sizeof(text[1]), "Pitch %s%+.1f deg", approx, pitch);
     else snprintf(text[1], sizeof(text[1]), "Pitch unavailable");
@@ -90,16 +97,53 @@ class VanLevelTile : public tessera::Tile {
       snprintf(text[4], sizeof(text[4]), "Lifts unavailable");
     }
     const int line = ui::line_height(Font::BODY);
-    // Keep the warning visible even on a tile too small for readings.
     const bool wrap = ui::text_width(text[0], Font::BODY) > width_;
     const bool warning_fits = !wrap || (height_ >= 2 * line &&
-        ui::text_width("POC / NOT FOR", Font::BODY) <= width_ && ui::text_width("GUIDANCE", Font::BODY) <= width_);
+        ui::text_width("Van", Font::BODY) <= width_ && ui::text_width("levelling", Font::BODY) <= width_);
+    const bool graphic = !wrap && width_ >= 2 * ui::text_width("RR 9990 mm", Font::BODY) + 48 &&
+                         height_ >= 9 * line;
+    if (graphic) {
+      ui::set_text(labels_[0], text[0]);
+      ui::set_text(labels_[1], text[1]);
+      ui::set_text(labels_[2], text[2]);
+      ui::set_text(labels_[3], text[3]);
+      for (int i = 0; i < 4; ++i) {
+        lv_obj_set_width(labels_[i], width_);
+        lv_obj_set_pos(labels_[i], 0, i * line);
+        lv_obj_set_height(labels_[i], line);
+        lv_obj_clear_flag(labels_[i], LV_OBJ_FLAG_HIDDEN);
+      }
+      const int top = 4 * line, area_h = height_ - top;
+      const int car_w = std::min(width_ / 4, area_h / 2);
+      const int car_h = std::min(area_h, car_w * 3);
+      const int car_y = top + (area_h - car_h) / 2;
+      lv_obj_set_pos(vehicle_, (width_ - car_w) / 2, car_y);
+      lv_obj_set_size(vehicle_, car_w, car_h);
+      lv_obj_clear_flag(vehicle_, LV_OBJ_FLAG_HIDDEN);
+      const char *names[] = {"FL", "FR", "RL", "RR"};
+      for (int i = 0; i < 4; ++i) {
+        char corner[64];
+        if (can_lift) snprintf(corner, sizeof(corner), "%s %.0f mm", names[i], std::round(values[i] / 10) * 10);
+        else snprintf(corner, sizeof(corner), "%s n/a", names[i]);
+        ui::set_text(labels_[4 + i], corner);
+        const int col_w = (width_ - car_w) / 2 - 4;
+        lv_obj_set_width(labels_[4 + i], col_w);
+        lv_obj_set_pos(labels_[4 + i], i % 2 ? width_ - col_w : 0,
+                       car_y + (i / 2 ? car_h * 3 / 4 : car_h / 4) - line / 2);
+        lv_obj_set_height(labels_[4 + i], line);
+        lv_obj_clear_flag(labels_[4 + i], LV_OBJ_FLAG_HIDDEN);
+      }
+      lv_obj_add_flag(labels_[8], LV_OBJ_FLAG_HIDDEN);
+      return;
+    }
+    lv_obj_add_flag(vehicle_, LV_OBJ_FLAG_HIDDEN);
+    for (auto *label : labels_) lv_obj_set_width(label, width_);
     if (can_lift && height_ < (8 + (wrap ? 1 : 0)) * line) {
       snprintf(text[4], sizeof(text[4]), "Lifts: enlarge tile");
       for (int i = 5; i < 8; ++i) text[i][0] = '\0';
     }
-    ui::set_text(labels_[0], wrap ? "POC / NOT FOR" : text[0]);
-    ui::set_text(labels_[1], wrap ? "GUIDANCE" : text[1]);
+    ui::set_text(labels_[0], wrap ? "Van" : text[0]);
+    ui::set_text(labels_[1], wrap ? "levelling" : text[1]);
     for (int i = 2; i < 9; ++i) ui::set_text(labels_[i], text[i - (wrap ? 1 : 0)]);
     for (int i = 0; i < 9; ++i) {
       if ((i + 1) * line <= height_ && (warning_fits || i < (wrap ? 2 : 1))) {
@@ -117,8 +161,34 @@ class VanLevelTile : public tessera::Tile {
   }
 
  private:
+  static void draw_vehicle(lv_event_t *event) {
+    auto *obj = static_cast<lv_obj_t *>(lv_event_get_current_target(event));
+    lv_area_t area;
+    lv_obj_get_coords(obj, &area);
+    const int w = lv_obj_get_width(obj), h = lv_obj_get_height(obj);
+    auto rect = [&](int x, int y, int rw, int rh, int radius, lv_color_t color) {
+      lv_draw_rect_dsc_t d;
+      lv_draw_rect_dsc_init(&d);
+      d.bg_color = color;
+      d.bg_opa = LV_OPA_COVER;
+      d.radius = radius;
+      lv_area_t box{area.x1 + x, area.y1 + y, area.x1 + x + rw - 1, area.y1 + y + rh - 1};
+      lv_draw_rect(lv_event_get_layer(event), &d, &box);
+    };
+    const auto ink = ui::color(theme::INK), muted = ui::color(theme::MUTED);
+    const int body_x = w / 5, body_w = w - 2 * body_x;
+    rect(body_x, 0, body_w, h, body_w / 3, ink);
+    rect(body_x + 2, 2, body_w - 4, h - 4, body_w / 3, muted);
+    rect(body_x + body_w / 5, h / 8, body_w * 3 / 5, h / 5, body_w / 8, ink);
+    const int wheel_w = std::max(3, w / 8), wheel_h = std::max(4, h / 6);
+    for (int side = 0; side < 2; ++side)
+      for (int axle = 0; axle < 2; ++axle)
+        rect(side ? w - wheel_w : 0, axle ? h * 3 / 4 - wheel_h / 2 : h / 4 - wheel_h / 2,
+             wheel_w, wheel_h, wheel_w / 2, ink);
+  }
   int width_ = 0, height_ = 0;
   lv_obj_t *labels_[9]{};
+  lv_obj_t *vehicle_ = nullptr;
   tessera::Text state_, level_, calibration_, van_, parked_;
   double timestamp_ = NAN, pitch_ = NAN, roll_ = NAN;
   double wheelbase_ = NAN, front_ = NAN, rear_ = NAN;

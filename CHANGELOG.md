@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3
+- Add a van graphic and wheel layout for larger tiles.
+
 ## 0.1.2
 - Make the experimental snapshot display available as an update.
 

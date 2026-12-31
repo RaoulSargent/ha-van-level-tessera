@@ -5,7 +5,7 @@
   },
   "app": {
     "name": "Van levelling",
-    "summary": "Experimental van levelling display; not for guidance.",
+    "summary": "Van levelling display with pitch, roll and wheel lifts.",
     "tile_name": "Van levelling",
     "tile_example": "Unavailable",
     "title": "Title",
