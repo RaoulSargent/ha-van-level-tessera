@@ -2,3 +2,14 @@ tiles:
   - tile: van_level
     name: Van levelling
     options: { title: Van levelling }
+
+states:
+  sensor.van_level_snapshot:
+    state: "Not level"
+    attributes: { van_pitch: 3.04, van_roll: -0.16, read_started_at: "{epoch-1s}", van_level_status: "Not level", level_calibration_status: "Calibration loaded" }
+  sensor.van_state: { state: "PARKED" }
+  number.ha_van_level_and_motion_pitch_level_tolerance: { state: "0.5" }
+  number.ha_van_level_and_motion_roll_level_tolerance: { state: "0.5" }
+  number.ha_van_level_and_motion_van_wheelbase: { state: "4.0" }
+  number.ha_van_level_and_motion_van_front_track: { state: "2.0" }
+  number.ha_van_level_and_motion_van_rear_track: { state: "2.0" }

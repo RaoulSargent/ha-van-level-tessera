@@ -5,11 +5,12 @@
   },
   "app": {
     "name": "Van levelling",
-    "summary": "Non-operational van levelling prototype.",
+    "summary": "Experimental van levelling display; not for guidance.",
     "tile_name": "Van levelling",
     "tile_example": "Unavailable",
     "title": "Title",
     "title_hint": "Optional display title for this tile.",
+    "snapshot_entity": "Van level snapshot sensor",
     "pitch_entity": "Pitch sensor",
     "roll_entity": "Roll sensor",
     "level_status_entity": "Level status sensor",

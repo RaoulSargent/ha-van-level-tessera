@@ -27,6 +27,7 @@ tiles:
     example: tile_example
     options:
       - { id: title, kind: text, label: title, hint: title_hint }
+      - { id: snapshot_entity, kind: entity, domains: [sensor], attributes: [van_pitch, van_roll, read_started_at, van_level_status, level_calibration_status], label: snapshot_entity, default: sensor.van_level_snapshot }
       - { id: pitch_entity, kind: entity, domains: [sensor], label: pitch_entity, default: sensor.van_pitch }
       - { id: roll_entity, kind: entity, domains: [sensor], label: roll_entity, default: sensor.van_roll }
       - { id: level_status_entity, kind: entity, domains: [sensor], label: level_status_entity, default: sensor.van_level_status }

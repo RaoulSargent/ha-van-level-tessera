@@ -1,10 +1,10 @@
 # HA Van Level Tessera
 
-A planned Tessera display plugin for HA Van Level and Motion. This project is not yet a working plugin and must not be used for levelling guidance.
+A proof-of-concept Tessera display plugin for HA Van Level and Motion. **Do not use it for levelling guidance.**
 
-The tile always displays an unavailable state; it has no live data or levelling calculations. Its display title is a per-tile option; backend-dependent settings are not implemented. This prototype is for development only; do not deploy it until compatibility has been validated and approval obtained.
+The tile reads pitch, roll, status and read time from the additive snapshot entity, plus movement, dimensions and tolerances from configured entities. It shows experimental lift calculations when its inputs are usable. The five-second snapshot age check does not prove that the sensor itself produced new measurements, and clock, disconnect and screen behaviour have not been verified end to end. This prototype is for testing only.
 
-Tile sizes range from `1x1` to `4x8`. On an eight-column layout, the tile occupies at most half the screen width; this limit does not hold for every grid configuration. Adaptive detail is not yet implemented.
+Tile sizes range from `1x1` to `4x8`; small tiles cannot show every reading. Several older configuration options are not yet used by this prototype.
 
 ## Set up
 
@@ -17,9 +17,9 @@ Not available yet. Screen registration and firmware deployment require compatibi
 
 ## Provisional backend contract
 
-The existing van application will eventually provide an additive, coherent guidance snapshot through Home Assistant: a status and reason, four corner lift values in millimetres, pitch, roll, and any required display context. Invalid, stale or disconnected guidance must be unavailable, never represented as zero or as current advice. The contract, entity delivery and freshness mechanism remain to be verified before live use.
+The additive snapshot contains angles, status and the start time of the oldest contributing read. It does not contain a verified sensor measurement timestamp. Entity delivery and freshness remain to be verified before live use.
 
-The prototype must show a conspicuous mock label or an unavailable state; it must never present sample values as actual advice. Existing application entities, MQTT contracts and Lovelace card defaults must remain unchanged.
+The display is labelled `POC / NOT FOR GUIDANCE`. Existing application entities, MQTT contracts and Lovelace card defaults remain unchanged.
 
 ## Open questions
 
