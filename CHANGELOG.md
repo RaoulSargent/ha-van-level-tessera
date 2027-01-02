@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4
+- Redesign the tile to resemble the van levelling card.
+
 ## 0.1.3
 - Add a van graphic and wheel layout for larger tiles.
 

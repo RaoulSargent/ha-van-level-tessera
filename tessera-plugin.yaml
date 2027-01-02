@@ -2,7 +2,7 @@
 # every name, label and hint below is a key into translations/<language>.json, part "app".
 # Every field is explained in docs/MANIFEST.md. Start a plugin of your own with: python3 tools/new_plugin.py <id>
 id: van_level
-version: 0.1.3
+version: 0.1.4
 api: "0.27"
 icon: van-passenger
 maintainer: RaoulSargent
